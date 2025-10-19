@@ -1,4 +1,14 @@
+import { useNavigate } from "react-router-dom";
+
 export default function SignupPage() {
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Prevent page refresh
+    // ✅ After signup success, navigate to App.jsx (home)
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen w-screen flex justify-center items-center bg-gray-100">
       <div className="bg-white shadow-lg rounded-2xl p-8 w-[350px] h-[720px]">
@@ -6,7 +16,7 @@ export default function SignupPage() {
           Create your <span className="text-[#6C63FF]">PopX</span> account
         </h2>
 
-        <form className="space-y-4 mt-6">
+        <form className="space-y-4 mt-6" onSubmit={handleSubmit}>
           {[
             { label: "Full Name", type: "text" },
             { label: "Phone number", type: "text" },
